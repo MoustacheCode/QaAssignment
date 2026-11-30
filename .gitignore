@@ -35,4 +35,5 @@ build/
 dotenv
 /logs
 
-src/test/resources/application-local.properties
+src/test/resources/application-local.yml
+application-local.yml
