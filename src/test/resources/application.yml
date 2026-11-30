@@ -1,0 +1,14 @@
+---
+
+base:
+  url: ${API_BASE_URL:http://localhost:8080}
+
+api:
+  process:
+    path: ${API_PROCESS_PATH:/api/files/find}
+
+folders:
+  input: ${INPUT_FOLDER:target/test-files/input}
+  process: ${PROCESS_FOLDER:target/test-files/processing}
+  encoded: ${ENCODED_FOLDER:target/test-files/encoded}
+  error: ${ERROR_FOLDER:target/test-files/error}

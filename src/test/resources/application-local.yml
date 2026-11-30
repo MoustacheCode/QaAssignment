@@ -1,0 +1,7 @@
+---
+
+folders:
+  input: "${INPUT_FOLDER:C:/Users/richard.duerden/IdeaProjects/file-processing/file-processing/input}"
+  process: "${PROCESS_FOLDER:C:/Users/richard.duerden/IdeaProjects/file-processing/file-processing/Processed}"
+  encoded: "${ENCODED_FOLDER:C:/Users/richard.duerden/IdeaProjects/file-processing/file-processing/Encoded}"
+  error: "${ERROR_FOLDER:C:/Users/richard.duerden/IdeaProjects/file-processing/file-processing/Error}"
