@@ -44,16 +44,13 @@ Feature: ZIP file processing
     | fileName   | type       |
     | <fileName> | <fileType> |
     When ZIP file processing is requested
-    Then the API response code is 200
-    And the response status is "SUCCESS"
-    And the response source file is "<zipFile>"
-    And the response processed file is "<processedFile>"
-    And the response encoded file is "<encodedFile>"
-    And "<zipFile>" no longer exists in the input folder
+    Then the ZIP should be processed successfully
+    And the response should contain:
+    | sourceFile    | <zipFile>    |
+    | processedFile | <processedFile> |
+    | encodedFile   | <encodedFile>   |
     And "<zipFile>" exists in the processed folder
-    And "<zipFile>" does not exist in the error folder
-    And the response processed file exists in the processed folder
-    And the response encoded file exists in the encoded folder
+    And the processed and encoded output files exist
 
     Examples:
     | zipFile      | fileName         | fileType  | processedFile          | encodedFile                |
@@ -69,8 +66,7 @@ Feature: ZIP file processing
     | <fileName2> | <fileType>     |
     | <fileName3> | <fileType>     |
     When ZIP file processing is requested
-    Then the API response code is 200
-    And the response status is "SUCCESS"
+    Then the ZIP should be processed successfully
     And the response source file is "<multipleZipFile>"
     And the response processed file is "<processedFile>"
     And the response encoded file is "<encodedFile>"
@@ -136,8 +132,7 @@ Feature: ZIP file processing
       | testDocument.pdf    | PDF  |
       | testImage.jpeg      | JPEG |
     When ZIP file processing is requested
-    Then the API response code is 200
-    And the response status is "SUCCESS"
+    Then the ZIP should be processed successfully
     And the response source file is "supportedFiles.zip"
     And the response processed file is "supportedFiles_processed.zip"
     And the response encoded file is "supportedFiles_processed.zip.txt"

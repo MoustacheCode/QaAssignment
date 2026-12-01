@@ -1,5 +1,7 @@
 package org.example.qaassignment.steps;
 
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.example.qaassignment.config.EnvironmentManager;
 import org.example.qaassignment.support.ScenarioContext;
@@ -7,6 +9,8 @@ import org.example.qaassignment.support.ScenarioContext;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import static org.awaitility.Awaitility.await;
@@ -42,6 +46,19 @@ public class SharedSteps {
         // Check the status returned by the API matches
         // the status expected in the Scenario
         assertEquals(expectedStatus, actualStatus);
+    }
+    // New Step Definition to reduce feature steps
+    @Then("the ZIP should be processed successfully")
+    public void theZipShouldBeProcessedSuccessfully() {
+        context.response()
+                .then()
+                .statusCode(200);
+
+        String actualStatus = context.response()
+                .jsonPath()
+                .getString("status");
+
+        assertEquals("SUCCESS", actualStatus);
     }
 
 
@@ -125,6 +142,28 @@ public class SharedSteps {
         // Check that the API returned the expected encoded filename.
         assertEquals(expectedEncodedFile, actualEncodedFile);
     }
+    // New step definition for the response of the ZIP
+    @And("the response should contain:")
+    public void theResponseShouldContain(DataTable dataTable) {
+
+        Map<String, String> expected = dataTable.asMap(String.class, String.class);
+
+        String actualSourceFile = context.response()
+                .jsonPath()
+                .getString("sourceFile");
+
+        String actualProcessedFile = context.response()
+                .jsonPath()
+                .getString("processedFile");
+
+        String actualEncodedFile = context.response()
+                .jsonPath()
+                .getString("encodedFile");
+
+        assertEquals(expected.get("sourceFile"), actualSourceFile);
+        assertEquals(expected.get("processedFile"), actualProcessedFile);
+        assertEquals(expected.get("encodedFile"), actualEncodedFile);
+    }
 
     @Then("{string} exists in the processed folder")
     public void existsInTheProcessedFolder(String zipFileName) {
@@ -189,6 +228,47 @@ public class SharedSteps {
                                 .until(() -> Files.isRegularFile(encodedFilePath));
 
         // Confirm that the encoded output reported by the API actually exists.
+        assertTrue(
+                Files.isRegularFile(encodedFilePath),
+                "Expected encoded output to exist: " + encodedFilePath
+        );
+    }
+
+    @And("the processed and encoded output files exist")
+    public void theProcessedAndEncodedOutputFilesExist() {
+
+        String processedFileName = context.response()
+                .jsonPath()
+                .getString("processedFile");
+
+        // Build the physical location where that file should exist.
+        Path processedFilePath = environmentManager.processFolder()
+                .resolve(processedFileName);
+
+        String encodedFileName = context.response()
+                .jsonPath()
+                .getString("encodedFile");
+
+        // Build the physical location of the expected Base64 output.
+        Path encodedFilePath = environmentManager.encodedFolder()
+                .resolve(encodedFileName);
+
+        await()
+                .atMost(5, TimeUnit.SECONDS)
+                .pollInterval(200, TimeUnit.MILLISECONDS)
+                .until(() -> Files.isRegularFile(processedFilePath));
+
+
+        assertTrue(
+                Files.isRegularFile(processedFilePath),
+                "Expected processed ZIP to exist: " + processedFilePath
+        );
+
+        await()
+                .atMost(5, TimeUnit.SECONDS)
+                .pollInterval(200, TimeUnit.MILLISECONDS)
+                .until(() -> Files.isRegularFile(encodedFilePath));
+
         assertTrue(
                 Files.isRegularFile(encodedFilePath),
                 "Expected encoded output to exist: " + encodedFilePath
