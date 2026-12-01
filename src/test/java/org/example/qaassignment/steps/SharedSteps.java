@@ -142,6 +142,7 @@ public class SharedSteps {
         // Check that the API returned the expected encoded filename.
         assertEquals(expectedEncodedFile, actualEncodedFile);
     }
+
     // New step definition for the response of the ZIP
     @And("the response should contain:")
     public void theResponseShouldContain(DataTable dataTable) {
@@ -165,7 +166,7 @@ public class SharedSteps {
         assertEquals(expected.get("encodedFile"), actualEncodedFile);
     }
 
-    @Then("{string} exists in the processed folder")
+    @And("{string} exists in the processed folder")
     public void existsInTheProcessedFolder(String zipFileName) {
 
         // Build the expected location of the original ZIP after processing.

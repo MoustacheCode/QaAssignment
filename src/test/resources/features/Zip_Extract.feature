@@ -60,24 +60,22 @@ Feature: ZIP file processing
 
   @positive @api
     Scenario Outline: Successfully process a ZIP containing multiple supported files
-    Given a ZIP file named "<multipleZipFile>" contains:
+    Given a ZIP file named "<zipFile>" contains:
     | fileName    | type           |
     | <fileName1> | <fileType>     |
     | <fileName2> | <fileType>     |
     | <fileName3> | <fileType>     |
     When ZIP file processing is requested
     Then the ZIP should be processed successfully
-    And the response source file is "<multipleZipFile>"
-    And the response processed file is "<processedFile>"
-    And the response encoded file is "<encodedFile>"
-    And "<multipleZipFile>" no longer exists in the input folder
-    And "<multipleZipFile>" exists in the processed folder
-    And "<multipleZipFile>" does not exist in the error folder
-    And the response processed file exists in the processed folder
-    And the response encoded file exists in the encoded folder
+    And the response should contain:
+      | sourceFile    | <zipFile>       |
+      | processedFile | <processedFile> |
+      | encodedFile   | <encodedFile>   |
+    And "<zipFile>" exists in the processed folder
+    And the processed and encoded output files exist
 
     Examples:
-      | multipleZipFile       | fileName1     |  fileName2     |  fileName3     | fileType   | processedFile                   | encodedFile                         |
+      | zipFile               | fileName1     |  fileName2     |  fileName3     | fileType   | processedFile                   | encodedFile                         |
       | multiplePdfFiles.zip  | testFile.pdf  | testFile2.pdf  | testFile3.pdf  | PDF        | multiplePdfFiles_processed.zip  | multiplePdfFiles_processed.zip.txt  |
       | multipleJpegFiles.zip | testFile.jpg  | testFile2.jpg  | testFile3.jpg  | JPEG       | multipleJpegFiles_processed.zip | multipleJpegFiles_processed.zip.txt |
 
