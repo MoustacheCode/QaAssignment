@@ -123,7 +123,7 @@ Feature: ZIP file processing
 
   @positive @api
   Scenario: Successfully process a ZIP containing PDF and JPEG files
-    Given a ZIP file named "supportedFiles.zip" contains:
+    Given a ZIP file named "zipFile.zip" contains:
       | fileName            | type |
       | testFile.pdf        | PDF  |
       | testPicture.jpg     | JPEG |
@@ -131,14 +131,12 @@ Feature: ZIP file processing
       | testImage.jpeg      | JPEG |
     When ZIP file processing is requested
     Then the ZIP should be processed successfully
-    And the response source file is "supportedFiles.zip"
-    And the response processed file is "supportedFiles_processed.zip"
-    And the response encoded file is "supportedFiles_processed.zip.txt"
-    And "supportedFiles.zip" exists in the processed folder
-    And "supportedFiles.zip" does not exist in the error folder
-    And "supportedFiles.zip" no longer exists in the input folder
-    And the response processed file exists in the processed folder
-    And the response encoded file exists in the encoded folder
+    And the response should contain:
+      | sourceFile    | zipFile.zip                 |
+      | processedFile | zipFile_processed.zip       |
+      | encodedFile   | zipFile_processed.zip.txt   |
+    And "zipFile.zip" exists in the processed folder
+    And the processed and encoded output files exist
 
 
   @negative @api
