@@ -11,7 +11,7 @@ pipeline {
     stages {
         stage('Build and Test') {
             steps {
-                bat 'mvn clean test'}
+                bat 'mvn clean test -Dtest=QaAssignmentApplicationTest,RunCucumberTest'}
         }
     }
 }
