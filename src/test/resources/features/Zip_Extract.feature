@@ -46,7 +46,7 @@ Feature: ZIP file processing
     When ZIP file processing is requested
     Then the ZIP should be processed successfully
     And the response should contain:
-    | sourceFile    | <zipFile>    |
+    | sourceFile    | <zipFile>       |
     | processedFile | <processedFile> |
     | encodedFile   | <encodedFile>   |
     And "<zipFile>" exists in the processed folder
